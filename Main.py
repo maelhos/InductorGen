@@ -101,11 +101,11 @@ def write_my_svg(filename,cell):
 # This function prevent gdspy from superimposing the new impetance when we genrerate more than one after running the program
 def reset_gdspy():
     cell.remove_polygons(lambda pts, layer, datatype:
-                     layer == 0)
+                     layer == 38)
     cell.remove_polygons(lambda pts, layer, datatype:
-                     layer == 1)
+                     layer == 39)
     cell.remove_polygons(lambda pts, layer, datatype:
-                     layer == 2)
+                     layer == 40)
 # Setup the gdwrite function
 # This function is just to make thing faster
 def gdwrite(a,l):
@@ -197,12 +197,12 @@ class induct:
         while i < len(x):#   
             lstx = x[i][1:self.s//2+1] + [x[i+1][1]] + x[i+1][1:self.s//2+1][::-1] + [x[i+1][1]] 
             lsty = y[i][1:self.s//2+1] + [-y[i][1]] + y[i+1][1:self.s//2+1][::-1] + [y[i][1]] 
-            gdwrite(ar_to_tu(lstx,lsty,self.grid),2)
+            gdwrite(ar_to_tu(lstx,lsty,self.grid),40)
             
             
             lstx = x[i][self.s//2+1:self.s + 1] + [-x[i+1][1]]  + x[i+1][self.s//2+1:self.s + 1][::-1] + [-x[i+1][1]] 
             lsty = y[i][self.s//2+1:self.s + 1] + [y[i][1]] + y[i+1][self.s//2+1:self.s + 1][::-1] + [-y[i][1]] 
-            gdwrite(ar_to_tu(lstx,lsty,self.grid),2)
+            gdwrite(ar_to_tu(lstx,lsty,self.grid),40)
             
             i += 2
     def draw_input(self,x,y): # this function just draw LINE BY LINE the input of the inductor
@@ -223,7 +223,7 @@ class induct:
         lsty2 = [y[1][4:6][0],y[1][4:6][1]]
         
         
-        gdwrite(fusion(ar_to_tu(lstx,lsty,self.grid) , ar_to_tu(lstx1[::-1],lsty1[::-1],self.grid) + ar_to_tu(lstx2[::-1],lsty2[::-1],self.grid)),2)
+        gdwrite(fusion(ar_to_tu(lstx,lsty,self.grid) , ar_to_tu(lstx1[::-1],lsty1[::-1],self.grid) + ar_to_tu(lstx2[::-1],lsty2[::-1],self.grid)),40)
         
         
         lstx = [-self.p-l2,-self.p-l2]+[-self.p,-self.p][::-1]
@@ -239,7 +239,7 @@ class induct:
         lsty2 = [y[1][4:6][0],y[1][4:6][0]]  
         
  
-        gdwrite(fusion(ar_to_tu(lstx,lsty,self.grid) , ar_to_tu(lstx1[::-1],lsty1[::-1],self.grid) + ar_to_tu(lstx2[::-1],lsty2[::-1],self.grid)),2)
+        gdwrite(fusion(ar_to_tu(lstx,lsty,self.grid) , ar_to_tu(lstx1[::-1],lsty1[::-1],self.grid) + ar_to_tu(lstx2[::-1],lsty2[::-1],self.grid)),40)
 
     def draw_cross_edge(self,x,y):# this function just calculate and draw how far the middles lines should go before the crossing
         
@@ -270,7 +270,7 @@ class induct:
             lstx1 = [x[i+1][4:6][0] , x[i+1][4:6][0] + (xy1-self.l)/2 - k2]
             lsty1 = [-y[i+1][4:6][0] , -y[i+1][4:6][0]]
             
-            gdwrite(ar_to_tu(lstx + lstx1[::-1],lsty + lsty1[::-1],self.grid),2)
+            gdwrite(ar_to_tu(lstx + lstx1[::-1],lsty + lsty1[::-1],self.grid),40)
             
             
             lstx = [-x[i+1][4:6][0] , -x[i+1][4:6][0] - (xy1-self.l)/2 + k1 ]
@@ -279,7 +279,7 @@ class induct:
             lstx1 = [-x[i+1][4:6][0] , -x[i+1][4:6][0] - (xy1-self.l)/2 + k1]
             lsty1 = [-y[i+1][4:6][0] , -y[i+1][4:6][0]]
             
-            gdwrite(ar_to_tu(lstx + lstx1[::-1],lsty + lsty1[::-1],self.grid),2)           
+            gdwrite(ar_to_tu(lstx + lstx1[::-1],lsty + lsty1[::-1],self.grid),40)           
             i += 2
             if ab == 1:
                 ab -= 1
@@ -311,7 +311,7 @@ class induct:
             lstx1 = [x[i+1][4:6][0] , x[i][4:6][0] + (xy-self.l)/2 - k2]
             lsty1 = [y[i+1][4:6][0] , y[i+1][4:6][0]]
             
-            gdwrite(ar_to_tu(lstx  + lstx1[::-1] ,lsty + lsty1[::-1],self.grid),2)
+            gdwrite(ar_to_tu(lstx  + lstx1[::-1] ,lsty + lsty1[::-1],self.grid),40)
             
             
             
@@ -321,7 +321,7 @@ class induct:
             lstx1 = [-x[i+1][4:6][0] , -x[i][4:6][0] - (xy-self.l)/2 + k1]
             lsty1 = [y[i+1][4:6][0] , y[i+1][4:6][0]]
             
-            gdwrite(ar_to_tu(lstx  + lstx1[::-1] ,lsty + lsty1[::-1],self.grid),2)
+            gdwrite(ar_to_tu(lstx  + lstx1[::-1] ,lsty + lsty1[::-1],self.grid),40)
             
             if ab == 1:
                 ab -= 1
@@ -362,7 +362,7 @@ class induct:
                 lstxx = [ptx]
             pty = -(y[i+1][4:6][0])
             
-            gdwrite(ar_to_tu(lstx+lstxx+[ptx]+lstx1[::-1],lsty+lstyy+[pty]+lsty1[::-1],self.grid),2)    
+            gdwrite(ar_to_tu(lstx+lstxx+[ptx]+lstx1[::-1],lsty+lstyy+[pty]+lsty1[::-1],self.grid),40)    
 
             i += 4
           
@@ -387,13 +387,13 @@ class induct:
             lstx1 = [ -x[i+1][4:6][0] - (xy1-self.l)/2 , xxxx ] # IMPORTANT
             lsty1 = [-(y[i-1][4:6][0]) , -(y[i+1][4:6][0])]
             
-            gdwrite(ar_to_tu(lstx2[::-1]+lstx+lstx3[::-1]+lstx1[::-1],lsty2[::-1]+lsty+lsty3[::-1]+lsty1[::-1],self.grid),0) # draw corssings
+            gdwrite(ar_to_tu(lstx2[::-1]+lstx+lstx3[::-1]+lstx1[::-1],lsty2[::-1]+lsty+lsty3[::-1]+lsty1[::-1],self.grid),38) # draw corssings
 
             lstx = [ -x[i][4:6][0] - (xy-self.l)/2 + self.k, x[i][4:6][0] + (xy-self.l)/2 - self.k//2]
             lstx1 = [ -x[i+1][4:6][0] - (xy1-self.l)/2 ,-x[i][4:6][0] - (xy-self.l)/2]       
                  #draw vias
-            gdwrite(ar_to_tu([lstx2[1]-self.mv,lstx2[0]-self.mv] + [lstx[0]+self.mv]*2 ,[lsty2[1] + self.mv,lsty2[0] - self.mv] + [lsty[0] - self.mv] + [lsty2[1] + self.mv],self.grid),1)
-            gdwrite(ar_to_tu([lstx3[0]+self.mv,lstx3[1]+self.mv] + [lstx[1]-self.mv]*2 ,[lsty3[0]+self.mv, lsty3[1]-self.mv] + [lsty[1] - self.mv] + [lsty3[0] + self.mv],self.grid),1)
+            gdwrite(ar_to_tu([lstx2[1]-self.mv,lstx2[0]-self.mv] + [lstx[0]+self.mv]*2 ,[lsty2[1] + self.mv,lsty2[0] - self.mv] + [lsty[0] - self.mv] + [lsty2[1] + self.mv],self.grid),39)
+            gdwrite(ar_to_tu([lstx3[0]+self.mv,lstx3[1]+self.mv] + [lstx[1]-self.mv]*2 ,[lsty3[0]+self.mv, lsty3[1]-self.mv] + [lsty[1] - self.mv] + [lsty3[0] + self.mv],self.grid),39)
 
             i += 4  
 
@@ -428,7 +428,7 @@ class induct:
                 lstxx = [ptx]
             pty = (y[i+1][4:6][0])
             
-            gdwrite(ar_to_tu(lstx+lstxx+[ptx]+lstx1[::-1],lsty+lstyy+[pty]+lsty1[::-1],self.grid),2)    
+            gdwrite(ar_to_tu(lstx+lstxx+[ptx]+lstx1[::-1],lsty+lstyy+[pty]+lsty1[::-1],self.grid),40)    
 
             i += 4
         i = 4
@@ -453,14 +453,14 @@ class induct:
             lsty1 = [(y[i-1][4:6][0]) , (y[i+1][4:6][0])]
             
             
-            gdwrite(ar_to_tu(lstx2[::-1]+lstx+lstx3[::-1]+lstx1[::-1],lsty2[::-1]+lsty+lsty3[::-1]+lsty1[::-1],self.grid),0)                        
+            gdwrite(ar_to_tu(lstx2[::-1]+lstx+lstx3[::-1]+lstx1[::-1],lsty2[::-1]+lsty+lsty3[::-1]+lsty1[::-1],self.grid),38)                        
         
             lstx = [ -x[i][4:6][0] - (xy-self.l)/2 + self.k , x[i][4:6][0] + (xy-self.l)/2 - self.k//2]
             lstx1 = [ -x[i+1][4:6][0] - (xy1-self.l)/2 ,-x[i][4:6][0] - (xy-self.l)/2] 
 
             #draw vias
-            gdwrite(ar_to_tu([lstx2[1]-self.mv,lstx2[0]-self.mv] + [lstx[0]+self.mv]*2 ,[lsty2[1] - self.mv,lsty2[0] + self.mv] + [lsty[0] + self.mv] + [lsty2[1] - self.mv],self.grid),1)
-            gdwrite(ar_to_tu([lstx3[0]+self.mv,lstx3[1]+self.mv] + [lstx[1]-self.mv]*2 ,[lsty3[0] - self.mv, lsty3[1] + self.mv] + [lsty[1] + self.mv] + [lsty3[0] - self.mv],self.grid),1)
+            gdwrite(ar_to_tu([lstx2[1]-self.mv,lstx2[0]-self.mv] + [lstx[0]+self.mv]*2 ,[lsty2[1] - self.mv,lsty2[0] + self.mv] + [lsty[0] + self.mv] + [lsty2[1] - self.mv],self.grid),39)
+            gdwrite(ar_to_tu([lstx3[0]+self.mv,lstx3[1]+self.mv] + [lstx[1]-self.mv]*2 ,[lsty3[0] - self.mv, lsty3[1] + self.mv] + [lsty[1] + self.mv] + [lsty3[0] - self.mv],self.grid),39)
 
             i += 4   
         
@@ -470,19 +470,19 @@ class induct:
 
         g = 0
         while g < px+2:
-            gdwrite(ar_to_tu([g]*2,[px,-px],self.grid),3)
+            gdwrite(ar_to_tu([g]*2,[px,-px],self.grid),41)
             g += self.grid
         g = 0
         while g > -px-2:
-            gdwrite(ar_to_tu([g]*2,[px,-px],self.grid),3)
+            gdwrite(ar_to_tu([g]*2,[px,-px],self.grid),41)
             g -= self.grid
         g = 0
         while g < px+2:
-            gdwrite(ar_to_tu([px,-px],[g]*2,self.grid),3)
+            gdwrite(ar_to_tu([px,-px],[g]*2,self.grid),41)
             g += self.grid
         g = 0
         while g > -px-2:
-            gdwrite(ar_to_tu([px,-px],[g]*2,self.grid),3)
+            gdwrite(ar_to_tu([px,-px],[g]*2,self.grid),41)
             g -= self.grid
     def draw_end(self,x,y): # this function draw the "end" by connecting the 2 last cable
 
@@ -497,7 +497,7 @@ class induct:
             lsty1 = [y[(self.s + (2*self.t- self.s))-2][4:6][1] , y[(self.s + (2*self.t- self.s)-2)][4:6][1]]
             
 
-            gdwrite(ar_to_tu(lstx + lstx1[::-1] , lsty + lsty1[::-1] ,self.grid),2)
+            gdwrite(ar_to_tu(lstx + lstx1[::-1] , lsty + lsty1[::-1] ,self.grid),40)
         else:
             xy = L(x[(self.s + (2*self.t- self.s)-1)][4:6][0],y[(self.s + (2*self.t- self.s)-1)][4:6][0],-(x[(self.s + (2*self.t- self.s)-1)][4:6][0]),y[(self.s + (2*self.t- self.s)-1)][4:6][0])
             
@@ -508,7 +508,7 @@ class induct:
             lsty1 = [-y[(self.s + (2*self.t- self.s))-2][4:6][0] , -y[(self.s + (2*self.t- self.s)-2)][4:6][0]]
             
         
-            gdwrite(ar_to_tu(lstx + lstx1[::-1] , lsty + lsty1[::-1] ,self.grid),2)
+            gdwrite(ar_to_tu(lstx + lstx1[::-1] , lsty + lsty1[::-1] ,self.grid),40)
             
 
     def draw(self,x,y,y2): # this function just draw everything by calling all the overs ...
